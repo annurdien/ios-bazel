@@ -1,0 +1,62 @@
+load(
+    "@build_bazel_rules_apple//apple:ios.bzl",
+    "ios_application",
+)
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+load(
+    "@rules_xcodeproj//xcodeproj:defs.bzl",
+    "top_level_target",
+    "xcodeproj",
+)
+
+swift_library(
+    name = "NetworkingKit",
+    module_name = "NetworkingKit",
+    srcs = glob(["bazeltry/Networking/**/*.swift"]),
+    deps = ["@alamofire//:Alamofire"],
+)
+
+swift_library(
+    name = "PostListFeature",
+    module_name = "PostListFeature",
+    srcs = glob(["bazeltry/PostListFeature/**/*.swift"]),
+    deps = [":NetworkingKit"],
+)
+
+swift_library(
+    name = "AppFeature",
+    module_name = "AppFeature",
+    srcs = ["bazeltry/ContentView.swift"],
+    deps = [":PostListFeature"],
+)
+
+swift_library(
+    name = "AppEntry",
+    module_name = "AppEntry",
+    srcs = ["bazeltry/bazeltryApp.swift"],
+    deps = [":AppFeature"],
+)
+
+ios_application(
+    name = "App",
+    bundle_id = "com.example.bazeltry",
+    app_icons = glob(["bazeltry/Assets.xcassets/AppIcon.appiconset/**"]),
+    families = ["iphone"],
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    resources = glob(["bazeltry/Assets.xcassets/**"]),
+    visibility = ["//visibility:public"],
+    deps = [":AppEntry"],
+)
+
+xcodeproj(
+    name = "xcodeproj",
+    project_name = "bazeltry",
+    tags = ["manual"],
+    top_level_targets = [
+        top_level_target(
+            ":App",
+            target_environments = ["simulator"],
+        ),
+    ],
+)

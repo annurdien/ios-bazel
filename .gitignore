@@ -1,0 +1,17 @@
+# Bazel build outputs
+bazel-*
+*.runfiles
+
+# Xcode user data
+*.xccheckout
+*.xcscmblueprint
+bazeltry.xcodeproj/project.xcworkspace/xcuserdata/
+bazeltry.xcodeproj/xcuserdata/
+*.xcodeproj
+
+# Swift package manager artifacts
+.swiftpm/
+.build/
+
+# macOS metadata
+.DS_Store
