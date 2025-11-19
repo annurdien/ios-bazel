@@ -1,5 +1,5 @@
 import Foundation
-import NetworkingKit
+import Networking
 
 public final class PostListViewModel: ObservableObject {
     @Published public private(set) var posts: [Post] = []

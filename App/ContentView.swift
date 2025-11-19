@@ -5,7 +5,7 @@
 //  Created by Annurdien Rasyid on 19/11/25.
 //
 
-import PostListFeature
+import PostList
 import SwiftUI
 
 public struct ContentView: View {

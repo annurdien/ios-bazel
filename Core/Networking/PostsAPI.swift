@@ -15,8 +15,8 @@ public struct JSONPlaceholderPostsAPI: PostsAPI {
     public func fetchPosts() async throws -> [Post] {
         try await withCheckedThrowingContinuation { continuation in
             AF.request("https://jsonplaceholder.typicode.com/posts")
-                .responseDecodable(decoder: decoder) { (result: Result<[Post], AFError>) in
-                    switch result {
+                .responseDecodable(of: [Post].self, decoder: decoder) { response in
+                    switch response.result {
                     case let .success(posts):
                         continuation.resume(returning: posts)
                     case let .failure(error):

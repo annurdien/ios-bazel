@@ -1,0 +1,37 @@
+INFO: Invocation ID: eb5f331f-afde-4d9f-8541-339cb43e0688
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //Core/Networking:Networking (0 packages loaded, 0 targets configured)
+Analyzing: target //Core/Networking:Networking (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //Core/Networking:Networking (0 packages loaded, 0 targets configured).
+ERROR: /Users/annurdien/dev/bazeltry/Core/Networking/BUILD.bazel:3:14: Compiling Swift module //Core/Networking:Networking failed: (Exit 1): worker failed: error executing SwiftCompile command (from target //Core/Networking:Networking) bazel-out/darwin_arm64-opt-exec-ST-d57f47055a04/bin/external/rules_swift+/tools/worker/worker swiftc @bazel-out/darwin_arm64-fastbuild/bin/Core/Networking/Networking.swiftmodule-0.params
+Core/Networking/PostsAPI.swift:18:18: error: generic parameter 'Value' could not be inferred
+16 |         try await withCheckedThrowingContinuation { continuation in
+17 |             AF.request("https://jsonplaceholder.typicode.com/posts")
+18 |                 .responseDecodable(decoder: decoder) { (result: Result<[Post], AFError>) in
+   |                  `- error: generic parameter 'Value' could not be inferred
+19 |                     switch result {
+20 |                     case let .success(posts):
+
+/private/var/tmp/_bazel_annurdien/6b98a5392cd176e4944cdba3c15bf32c/execroot/_main/external/rules_swift_package_manager++swift_deps+swiftpkg_alamofire/Source/Core/DataRequest.swift:444:17: note: in call to function 'responseDecodable(of:queue:dataPreprocessor:decoder:emptyResponseCodes:emptyRequestMethods:completionHandler:)'
+442 |     @preconcurrency
+443 |     @discardableResult
+444 |     public func responseDecodable<Value>(of type: Value.Type = Value.self,
+    |                 `- note: in call to function 'responseDecodable(of:queue:dataPreprocessor:decoder:emptyResponseCodes:emptyRequestMethods:completionHandler:)'
+445 |                                          queue: DispatchQueue = .main,
+446 |                                          dataPreprocessor: any DataPreprocessor = DecodableResponseSerializer<Value>.defaultDataPreprocessor,
+
+Core/Networking/PostsAPI.swift:18:54: error: cannot convert value of type '@Sendable (Result<[Post], AFError>) -> Void' to expected argument type '@Sendable (DataResponse<_, AFError>) -> Void'
+16 |         try await withCheckedThrowingContinuation { continuation in
+17 |             AF.request("https://jsonplaceholder.typicode.com/posts")
+18 |                 .responseDecodable(decoder: decoder) { (result: Result<[Post], AFError>) in
+   |                                                      `- error: cannot convert value of type '@Sendable (Result<[Post], AFError>) -> Void' to expected argument type '@Sendable (DataResponse<_, AFError>) -> Void'
+19 |                     switch result {
+20 |                     case let .success(posts):
+Target //Core/Networking:Networking failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.415s, Critical Path: 0.31s
+INFO: 2 processes: 1 action cache hit, 2 internal.
+ERROR: Build did NOT complete successfully

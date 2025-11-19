@@ -1,4 +1,4 @@
-import NetworkingKit
+import Networking
 import SwiftUI
 
 public struct PostListView: View {

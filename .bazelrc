@@ -1,0 +1,10 @@
+# Common flags
+
+
+# iOS specific
+build:ios --apple_platform_type=ios
+build:ios --cpu=ios_sim_arm64
+build:ios --copt=-fobjc-arc
+
+# Caching (optional but recommended)
+build --disk_cache=~/.cache/bazel
